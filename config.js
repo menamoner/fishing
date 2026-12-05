@@ -18,7 +18,7 @@ window.SITE_CONFIG = {
   groupMembers: "+34 ألف عضو",
 
   /* رابط صفحة الفيسبوك بتاعتكم — الصق الرابط هنا */
-  pageUrl: "",
+  pageUrl: "https://www.facebook.com/share/1K2DgFerib/",
 
   /* رقم الواتساب بالصيغة الدولية من غير + ولا مسافات
      مثال لرقم مصري: 201001234567 */
