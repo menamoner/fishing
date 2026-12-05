@@ -33,7 +33,7 @@ window.SITE_CONFIG = {
   /* رقم تتبع الأفليت بتاع أمازون (Associate Tag) مثال: myname-21
      لو فاضي: روابط المعدات هتشتغل عادي بس من غير عمولة،
      وجملة الإفصاح مش هتظهر. */
-  amazonTag: "",
+  amazonTag: "minamonir-21",
 
   /* موقع أمازون اللي هتتحول له الروابط */
   amazonDomain: "www.amazon.eg",
