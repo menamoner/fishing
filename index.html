@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صيد الأسماك في الإسكندرية | طقس وأمواج وأفضل أوقات الصيد</title>
+<meta name="description" content="توقعات الطقس والأمواج لأماكن الصيد في الإسكندرية، أفضل أوقات الصيد، القمر، دليل الأسماك والأماكن والأساليب، ونصايح الأمان. بتتحدث تلقائياً.">
+<meta name="theme-color" content="#06222F">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="صيد الأسماك في الإسكندرية">
+<meta property="og:description" content="طقس وأمواج وأفضل أوقات الصيد في الإسكندرية، بتتحدث لوحدها.">
+<!-- لو اسم المستودع (الريبو) مش fishing، عدّل السطرين اللي تحت بالرابط الصح -->
+<meta property="og:url" content="https://menamoner.github.io/fishing/">
+<meta property="og:image" content="https://menamoner.github.io/fishing/share.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Reem+Kufi:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="announce" class="announce" hidden></div>
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <img class="hero-logo" src="logo.svg" alt="شعار الصفحة" width="92" height="92">
+    <h1 id="siteName">صيد الأسماك في الإسكندرية</h1>
+    <p id="tagline" class="tagline"></p>
+    <p class="members"><span id="members"></span></p>
+    <div class="cta" id="cta"></div>
+  </div>
+  <svg class="waves" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true">
+    <path class="w1" d="M0 40 Q150 0 300 40 T600 40 T900 40 T1200 40 V80 H0Z"/>
+    <path class="w2" d="M0 52 Q150 20 300 52 T600 52 T900 52 T1200 52 V80 H0Z"/>
+  </svg>
+</header>
+
+<nav class="tabs" aria-label="أقسام الصفحة">
+  <div class="tabs-scroll">
+    <a href="#now">الطقس الآن</a>
+    <a href="#forecast">التوقعات</a>
+    <a href="#moon">القمر والمواسم</a>
+    <a href="#fish">الأسماك</a>
+    <a href="#spots">الأماكن</a>
+    <a href="#tech">الأساليب</a>
+    <a href="#gear">المعدات</a>
+    <a href="#safety">الأمان</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <noscript><div class="card warn-card">الصفحة محتاجة JavaScript عشان تعرض الطقس والتوقعات.</div></noscript>
+
+  <!-- ===== الطقس الآن ===== -->
+  <section id="now" class="section">
+    <h2>الطقس والبحر دلوقتي</h2>
+    <div id="spotChips" class="chips" role="tablist" aria-label="اختار مكان الصيد"></div>
+    <div id="nowCard" class="card">
+      <div class="loading">⏳ بنحمّل حالة البحر…</div>
+    </div>
+  </section>
+
+  <!-- ===== التوقعات ===== -->
+  <section id="forecast" class="section">
+    <h2>توقعات الـ٢٤ ساعة الجاية</h2>
+    <div id="hourly" class="hourly" aria-live="polite"></div>
+    <h3>توقعات الأسبوع</h3>
+    <div id="daily" class="daily"></div>
+  </section>
+
+  <!-- ===== القمر والمواسم ===== -->
+  <section id="moon" class="section">
+    <h2>القمر والموسم</h2>
+    <div class="grid2">
+      <div id="moonCard" class="card moon-card"></div>
+      <div id="seasonCard" class="card"></div>
+    </div>
+    <div id="tipCard" class="card tip-card"></div>
+  </section>
+
+  <!-- ===== الأسماك ===== -->
+  <section id="fish" class="section">
+    <h2>أسماك الإسكندرية اللي بتصطادها</h2>
+    <p class="lead">خلاصة خبرة صيادين: إيه السمكة، فين بتلاقيها، وبتتصاد بإيه. الأسماء بتختلف من منطقة لمنطقة، والأحوال بتتغير، فاعتبرها إرشاد عام مش قاعدة ثابتة.</p>
+    <div id="fishList" class="cards"></div>
+  </section>
+
+  <!-- ===== الأماكن ===== -->
+  <section id="spots" class="section">
+    <h2>أماكن الصيد: ملاحظات عامة</h2>
+    <div id="spotList" class="cards"></div>
+  </section>
+
+  <!-- ===== الأساليب ===== -->
+  <section id="tech" class="section">
+    <h2>أساليب وأسرار الصيد</h2>
+    <div id="techList" class="cards"></div>
+  </section>
+
+  <!-- ===== المعدات ===== -->
+  <section id="gear" class="section">
+    <h2>معدات تنفعك</h2>
+    <p class="lead">اختيارات أساسية لكل صياد. الروابط بتفتح بحث أمازون مصر على المنتج. قارن الأسعار والتقييمات قبل الشراء.</p>
+    <div id="gearList" class="gear-grid"></div>
+    <p id="affDisclosure" class="small muted" hidden></p>
+  </section>
+
+  <!-- ===== الأمان ===== -->
+  <section id="safety" class="section">
+    <h2>الأمان قبل السمك</h2>
+    <div class="card warn-card">
+      <ul id="safetyList" class="checks"></ul>
+    </div>
+    <h3>آداب الصياد والقانون</h3>
+    <div class="card">
+      <ul id="rulesList" class="checks"></ul>
+    </div>
+  </section>
+
+  <!-- ===== أسئلة ===== -->
+  <section id="faq" class="section">
+    <h2>أسئلة شائعة</h2>
+    <div id="faqList"></div>
+  </section>
+
+  <!-- ===== انضم ===== -->
+  <section class="section">
+    <div class="card join-card">
+      <h2>الجروب أكبر مجتمع صيادين في الإسكندرية</h2>
+      <p>شارك صيدتك، واسأل، وتعلّم من الصيادين.</p>
+      <div class="cta" id="cta2"></div>
+      <button id="shareBtn" class="btn ghost" type="button">📤 شارك الصفحة مع صاحبك</button>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p class="small">⚠️ المعلومات هنا استرشادية وعامة، ومش بديل عن تقدير الصياد ولا عن التحذيرات الرسمية. الصيد والتواجد على الحواجز والصخور على مسؤوليتك الشخصية.</p>
+    <p class="small muted">بيانات الطقس والأمواج: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC&nbsp;BY&nbsp;4.0). نماذج الأمواج دقتها محدودة قرب الشاطئ.</p>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

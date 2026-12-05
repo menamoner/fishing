@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="شعار صيد الأسماك في الإسكندرية">
+  <defs>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0F7A8A"/>
+      <stop offset="1" stop-color="#06222F"/>
+    </linearGradient>
+    <clipPath id="c"><circle cx="60" cy="60" r="54"/></clipPath>
+  </defs>
+  <circle cx="60" cy="60" r="58" fill="#E8C873"/>
+  <circle cx="60" cy="60" r="54" fill="url(#sea)"/>
+  <g clip-path="url(#c)">
+    <path d="M0 80 Q15 72 30 80 T60 80 T90 80 T120 80 V120 H0Z" fill="#128C8C" opacity=".92"/>
+    <path d="M0 92 Q15 84 30 92 T60 92 T90 92 T120 92 V120 H0Z" fill="#0A5C6B"/>
+  </g>
+  <polygon points="26,80 36,80 34,54 28,54" fill="#F4E9C8"/>
+  <polygon points="27,54 35,54 31,47" fill="#E8C873"/>
+  <circle cx="31" cy="50.5" r="2" fill="#FFF3B0"/>
+  <path d="M34 90 L88 24" stroke="#F4E9C8" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+  <path d="M88 24 Q99 42 84 60" stroke="#F4E9C8" stroke-width="1.6" fill="none"/>
+  <path d="M84 60 V74 A8 8 0 0 1 68 74 L68 69" stroke="#E8C873" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M68 74 L64.5 70.5" stroke="#E8C873" stroke-width="3" stroke-linecap="round" fill="none"/>
+</svg>
