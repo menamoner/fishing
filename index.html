@@ -14,10 +14,15 @@
 <meta property="og:url" content="https://menamoner.github.io/fishing/">
 <meta property="og:image" content="https://menamoner.github.io/fishing/share.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="صيد إسكندرية">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Reem+Kufi:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 
@@ -45,7 +50,7 @@
     <a href="#fish">الأسماك</a>
     <a href="#spots">الأماكن</a>
     <a href="#tech">الأساليب</a>
-    <a href="#gear">المعدات</a>
+    <a href="#gear">عدّة الصياد</a>
     <a href="#safety">الأمان</a>
   </div>
 </nav>
@@ -57,6 +62,7 @@
   <!-- ===== الطقس الآن ===== -->
   <section id="now" class="section">
     <h2>الطقس والبحر دلوقتي</h2>
+    <div id="bestHour" class="best" hidden></div>
     <div id="spotChips" class="chips" role="tablist" aria-label="اختار مكان الصيد"></div>
     <div id="nowCard" class="card">
       <div class="loading">⏳ بنحمّل حالة البحر…</div>
@@ -102,9 +108,15 @@
 
   <!-- ===== المعدات ===== -->
   <section id="gear" class="section">
-    <h2>معدات تنفعك</h2>
-    <p class="lead">اختيارات أساسية لكل صياد. الروابط بتفتح بحث أمازون مصر على المنتج. قارن الأسعار والتقييمات قبل الشراء.</p>
+    <h2>عدّة الصياد: اللي أنصح بيه</h2>
+    <p class="lead">دي الأدوات اللي أنصح بيها أي صياد في إسكندرية، من الصنارة للمقص والشنطة. حطيت الروابط عشان توفر عليك البحث. قارن الأسعار والتقييمات قبل ما تشتري، وخد اللي يناسب ميزانيتك.</p>
+    <div id="featuredWrap" hidden>
+      <h3>اختيارات الأسبوع</h3>
+      <div id="featured" class="featured"></div>
+    </div>
+    <div id="gearTabs" class="gtabs" role="tablist" aria-label="أقسام المعدات"></div>
     <div id="gearList" class="gear-grid"></div>
+    <p id="gearNote" class="small warn-note" hidden>⚠️ على الصخور المبلولة: الحذاء المانع للانزلاق مش رفاهية، ده أهم قطعة سلامة عندك.</p>
     <p id="affDisclosure" class="small muted" hidden></p>
   </section>
 
@@ -133,10 +145,14 @@
       <p>شارك صيدتك، واسأل، وتعلّم من الصيادين.</p>
       <div class="cta" id="cta2"></div>
       <button id="shareBtn" class="btn ghost" type="button">📤 شارك الصفحة مع صاحبك</button>
+      <button id="installBtn" class="btn ghost" type="button" hidden>📲 ضيف الصفحة للشاشة الرئيسية</button>
+      <p id="installHint" class="small muted" hidden>من قايمة المتصفح (أو زرار المشاركة) اختار "إضافة إلى الشاشة الرئيسية" عشان تفتح زي التطبيق.</p>
     </div>
   </section>
 
 </main>
+
+<a id="gearFab" class="fab" href="#gear" hidden>🎣 عدّة الصياد</a>
 
 <footer class="footer">
   <div class="wrap">
@@ -146,6 +162,6 @@
 </footer>
 
 <script src="config.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

@@ -241,3 +241,41 @@ details p{margin:.2rem 0 .7rem;color:var(--foam)}
   html{scroll-behavior:auto}
   .waves{animation:none}
 }
+
+/* ----- v2: بوتون العدّة، تبويبات، أحسن وقت، اختيارات ----- */
+.btn.amber{background:#F29B4B;color:#2A1608}
+.btn.amber:active{background:#DD8638}
+.gtabs{display:flex;gap:.45rem;overflow-x:auto;padding:.2rem 0 .7rem;scrollbar-width:none;margin:.2rem 0}
+.gtabs::-webkit-scrollbar{display:none}
+.gtab{
+  flex:0 0 auto;font:inherit;font-weight:800;font-size:.92rem;cursor:pointer;
+  background:var(--card);color:var(--foam);border:1px solid var(--line);
+  border-radius:999px;padding:.45rem .95rem;min-height:42px;
+}
+.gtab[aria-selected="true"]{background:var(--sand);color:#20303A;border-color:var(--sand)}
+.featured{display:grid;gap:.6rem;margin-bottom:.9rem}
+.feat{
+  display:flex;gap:.8rem;align-items:flex-start;text-decoration:none;color:var(--foam);
+  background:linear-gradient(180deg,rgba(232,200,115,.14),rgba(232,200,115,.05));
+  border:1px solid rgba(232,200,115,.45);border-radius:16px;padding:.8rem;
+}
+.feat .ic{font-size:1.8rem;line-height:1}
+.feat b{display:block;color:var(--sand);margin-bottom:.15rem}
+.feat span{font-size:.86rem;color:var(--muted);line-height:1.55}
+.warn-note{margin:.7rem 0 0;color:var(--sand)}
+.best{
+  margin:.2rem 0 .8rem;padding:.75rem .9rem;border-radius:16px;
+  background:linear-gradient(180deg,rgba(32,201,151,.16),rgba(32,201,151,.06));
+  border:1px solid rgba(32,201,151,.5);
+}
+.best b{color:var(--sand)}
+.best p{margin:.25rem 0}
+.best small{color:var(--muted)}
+.best.bad{background:rgba(224,82,82,.14);border-color:rgba(224,82,82,.55)}
+.fab{
+  position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:40;
+  background:#F29B4B;color:#2A1608;font-weight:800;text-decoration:none;
+  padding:.65rem 1rem;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.35);
+  min-height:44px;display:inline-flex;align-items:center;
+}
+.fab[hidden]{display:none}

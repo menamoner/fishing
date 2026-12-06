@@ -15,7 +15,8 @@
     amazonTag: '',
     amazonDomain: 'www.amazon.eg',
     announcement: '',
-    defaultSpot: 'qaitbay'
+    defaultSpot: 'qaitbay',
+    featured: null
   };
   var C = {};
   var user = window.SITE_CONFIG || {};
@@ -154,19 +155,54 @@
       'المد والجزر في المتوسط ضعيف جداً (حوالي ٣٠ سم)، فالرياح والموج والضغط أهم منه.' ] }
   ];
 
-  var GEAR = [
-    { t: 'سنارة سبينج', i: '🎣', w: 'الأساس لصيد الصناعي والقاع الخفيف', q: 'spinning fishing rod 2.7m' },
-    { t: 'بكرة صيد', i: '⚙️', w: 'مقاس ٤٠٠٠ مناسب لمعظم صيد الشاطئ', q: 'spinning reel 4000 saltwater' },
-    { t: 'خيط ضفيرة PE', i: '🧵', w: 'حساسية وقوة للسبينج', q: 'braided fishing line PE 8 strands' },
-    { t: 'خيط فلوروكربون', i: '🪢', w: 'شعرات مخفيّة ومقاومة للصخر', q: 'fluorocarbon leader line' },
-    { t: 'صنانير ورصاص', i: '🪝', w: 'مقاسات متنوعة للقاع والفلوت', q: 'fishing hooks and sinkers kit' },
-    { t: 'صناعي ولورات', i: '🐠', w: 'مينو وسوفت بلاستيك للقاروص', q: 'fishing lures minnow soft plastic' },
-    { t: 'شنطة عدّة', i: '🧰', w: 'تنظيم الصنانير والأدوات', q: 'fishing tackle box' },
-    { t: 'كشاف رأس', i: '🔦', w: 'ليدين حرّتين للصيد بالليل', q: 'headlamp rechargeable' },
-    { t: 'جاكيت نجاة', i: '🦺', w: 'للصيد من الحواجز أو المراكب', q: 'life jacket adult' },
-    { t: 'حذاء مانع للانزلاق', i: '🥾', w: 'مهم جداً على الصخور المبلولة', q: 'non slip water shoes' },
-    { t: 'مقص وبنسة صيد', i: '✂️', w: 'قص الخيط وفك الصنارة بأمان', q: 'fishing pliers scissors' },
-    { t: 'حقيبة مبرّدة', i: '🧊', w: 'تحفظ الصيد والمشروبات', q: 'cooler bag' }
+  var GEAR_TABS = [
+    { id: 'rod', label: '🎣 عدّة الصياد', items: [
+      { t: 'سنارة سبينج', i: '🎣', w: 'الأساس لصيد الصناعي والقاع الخفيف', q: 'spinning fishing rod 2.7m' },
+      { t: 'بكرة صيد', i: '⚙️', w: 'مقاس ٤٠٠٠ مناسب لمعظم صيد الشاطئ', q: 'spinning reel 4000 saltwater' },
+      { t: 'خيط ضفيرة PE', i: '🧵', w: 'حساسية وقوة للسبينج', q: 'braided fishing line PE 8 strands' },
+      { t: 'خيط فلوروكربون', i: '🪢', w: 'شعرات مخفيّة ومقاومة للصخر', q: 'fluorocarbon leader line' },
+      { t: 'صنانير ورصاص', i: '🪝', w: 'مقاسات متنوعة للقاع والفلوت', q: 'fishing hooks and sinkers kit' },
+      { t: 'وصلات وسويفل', i: '🔗', w: 'بتمنع لف الخيط وتسهّل تبديل الطُعم', q: 'fishing swivels snaps barrel connectors' },
+      { t: 'صناعي ولورات', i: '🐠', w: 'مينو وسوفت بلاستيك للقاروص', q: 'fishing lures minnow soft plastic' },
+      { t: 'عوامات وفلوت', i: '🔴', w: 'للصيد العائم والقريب من الشاطئ', q: 'fishing floats bobbers' },
+      { t: 'مقص وبنسة صيد', i: '✂️', w: 'قص الخيط وفك الصنارة بأمان', q: 'fishing pliers scissors' }
+    ] },
+    { id: 'bag', label: '🧰 شنط وصناديق', items: [
+      { t: 'شنطة عدّة', i: '🧰', w: 'تنظيم الصنانير والأدوات', q: 'fishing tackle box' },
+      { t: 'شنطة ظهر للصيد', i: '🎒', w: 'تشيل العدّة وإيديك فاضية على الصخور', q: 'fishing backpack tackle' },
+      { t: 'حقيبة مبرّدة', i: '🧊', w: 'تحفظ الصيد والمشروبات', q: 'cooler bag' },
+      { t: 'حقيبة سنارة', i: '🎽', w: 'تحمي السنارة والبكرة في المواصلات', q: 'fishing rod case bag' }
+    ] },
+    { id: 'shoes', label: '🥾 أحذية', items: [
+      { t: 'حذاء مانع للانزلاق', i: '🥾', w: 'مهم جداً على الصخور المبلولة', q: 'non slip water shoes' },
+      { t: 'حذاء مياه خفيف', i: '👟', w: 'للصيد من الشاطئ والمياه الضحلة', q: 'aqua shoes quick dry' },
+      { t: 'شراب نيوبرين', i: '🧦', w: 'دفا وحماية في الشتا', q: 'neoprene socks fishing' }
+    ] },
+    { id: 'clothes', label: '🧥 ملابس', items: [
+      { t: 'جاكيت صيد ضد الرياح', i: '🧥', w: 'خفيف ومقاوم للرذاذ في شتا إسكندرية', q: 'windproof fishing jacket' },
+      { t: 'نظارة مستقطبة', i: '🕶️', w: 'بتقلل لمعة المية وبتحمي عينك من الصنارة', q: 'polarized fishing sunglasses' },
+      { t: 'قبعة صيد', i: '🧢', w: 'حماية من الشمس في الصيف', q: 'fishing hat sun protection' },
+      { t: 'قفازات صيد', i: '🧤', w: 'مسكة أحسن وحماية من الخيط والصنانير', q: 'fishing gloves' },
+      { t: 'غطاء رقبة', i: '🧣', w: 'شمس وهوا وبرد، قطعة واحدة بتنفع كل المواسم', q: 'neck gaiter buff fishing' }
+    ] },
+    { id: 'dry', label: '💧 ضد الماء', items: [
+      { t: 'شنطة ضد الماء', i: '🎒', w: 'تحمي الموبايل والمحفظة من الرذاذ والموج', q: 'waterproof dry bag 10L' },
+      { t: 'جراب موبايل ضد الماء', i: '📱', w: 'تصوّر وتتواصل من غير قلق', q: 'waterproof phone pouch' },
+      { t: 'محفظة ضد الماء', i: '👛', w: 'للمفاتيح والفلوس والكروت', q: 'waterproof wallet keys pouch' }
+    ] },
+    { id: 'extra', label: '✨ إضافات', items: [
+      { t: 'كشاف رأس', i: '🔦', w: 'ليدين حرّتين للصيد بالليل', q: 'headlamp rechargeable' },
+      { t: 'جاكيت نجاة', i: '🦺', w: 'للصيد من الحواجز أو المراكب', q: 'life jacket adult' },
+      { t: 'كرسي صيد قابل للطي', i: '🪑', w: 'راحة لو الجلسة هتطول', q: 'folding fishing chair' },
+      { t: 'حامل سنارة', i: '📍', w: 'يسيب إيدك وانت مستني', q: 'fishing rod holder' },
+      { t: 'ماسك سمك وميزان', i: '⚖️', w: 'مسكة آمنة وقياس للصيدة', q: 'fish lip gripper scale' },
+      { t: 'ترمس', i: '☕', w: 'مشروب سخن في ليالي الشتا', q: 'vacuum flask thermos' },
+      { t: 'شنطة إسعافات', i: '🩹', w: 'جروح الصنانير والصخور', q: 'first aid kit small' }
+    ] }
+  ];
+  var FEATURED_DEFAULT = [
+    { icon: '🔗', title: 'وصلات وسويفل صيد', note: 'قطعة صغيرة بتفرق: بتمنع لف الخيط وتخليك تبدّل الطُعم بسرعة. مناسبة للمبتدئين.', asin: 'B0BZ4FYZKM' },
+    { icon: '✂️', title: 'مقص وبنسة صيد', note: 'أداة بسيطة بتوفر عليك وقت وتحميك من الصنارة وانت بتفكها.', q: 'fishing pliers scissors' }
   ];
 
   var SAFETY = [
@@ -540,6 +576,33 @@
     rb.type = 'button';
     rb.addEventListener('click', function () { loadSpot(state.spot, true); });
     card.appendChild(rb);
+    renderBest(m, sr, ss, nowMin);
+  }
+
+  /* أحسن وقت النهاردة: أقرب نافذة فجر/غروب مع مراعاة حالة البحر */
+  function renderBest(m, sr, ss, nowMin) {
+    var box = $('#bestHour');
+    if (!box) return;
+    if (sr === null || ss === null) { box.hidden = true; return; }
+    var dawn = [sr - 60, sr + 90], dusk = [ss - 90, ss + 60];
+    var pick, label, inside = false, tomorrow = false;
+    if (nowMin <= dawn[1]) { pick = dawn; label = 'الفجر والشروق'; inside = nowMin >= dawn[0]; }
+    else if (nowMin <= dusk[1]) { pick = dusk; label = 'الغروب'; inside = nowMin >= dusk[0]; }
+    else { pick = dawn; label = 'فجر بكرة'; tomorrow = true; }
+    var when = 'من ' + fmtClock(pick[0]) + ' إلى ' + fmtClock(pick[1]);
+    var html, cls = 'best';
+    if (m.safety === 2) {
+      cls += ' bad';
+      html = '<b>⏰ أحسن وقت النهاردة</b><p>البحر خطر دلوقتي، فالأحسن تأجّل الصيد من الحواجز والصخور وتشوف توقعات بكرة.</p>';
+    } else {
+      html = '<b>⏰ أحسن وقت النهاردة</b><p><strong>' + label + '</strong> ' + when +
+        (inside ? ' · <em>إحنا جواه دلوقتي</em>' : '') + '</p>' +
+        '<small>' + (m.safety === 1 ? 'البحر مش هادي، اصطاد بحذر وبعيد عن الحواجز العالية. ' : '') +
+        'الفجر والغروب غالباً أنشط أوقات السمك.</small>';
+    }
+    box.className = cls;
+    box.innerHTML = html;
+    box.hidden = false;
   }
 
   function renderHourly(m) {
@@ -643,23 +706,80 @@
     renderGear();
   }
 
-  function renderGear() {
+  function amazonUrl(g) {
     var tag = (C.amazonTag || '').trim();
     var dom = (C.amazonDomain || 'www.amazon.eg').trim();
+    var t = tag ? 'tag=' + encodeURIComponent(tag) : '';
+    if (g.url) {
+      return g.url + (t ? (g.url.indexOf('?') >= 0 ? '&' : '?') + t : '');
+    }
+    if (g.asin) return 'https://' + dom + '/dp/' + encodeURIComponent(g.asin) + (t ? '?' + t : '');
+    return 'https://' + dom + '/s?k=' + encodeURIComponent(g.q || g.title || '') + (t ? '&' + t : '');
+  }
+
+  function selectGear(id, scroll) {
+    var tabs = document.querySelectorAll('#gearTabs button');
+    var found = false;
+    Array.prototype.forEach.call(tabs, function (b) {
+      var on = b.getAttribute('data-id') === id;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      if (on) found = true;
+    });
+    if (!found) return;
     var wrap = $('#gearList');
-    GEAR.forEach(function (g) {
-      var url = 'https://' + dom + '/s?k=' + encodeURIComponent(g.q) + (tag ? '&tag=' + encodeURIComponent(tag) : '');
+    wrap.innerHTML = '';
+    var tab = GEAR_TABS.filter(function (t) { return t.id === id; })[0];
+    tab.items.forEach(function (g) {
       var a = el('a', 'gear',
         '<div class="ic">' + g.i + '</div><b>' + g.t + '</b><span>' + g.w + '</span><em>شوف على أمازون</em>');
-      a.href = url;
+      a.href = amazonUrl(g);
       a.target = '_blank';
       a.rel = 'sponsored nofollow noopener';
       wrap.appendChild(a);
     });
+    var note = $('#gearNote');
+    if (note) {
+      note.hidden = id !== 'shoes';
+    }
+    if (scroll) {
+      var sec = $('#gear');
+      if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  function renderGear() {
+    var tag = (C.amazonTag || '').trim();
+    var box = $('#gearTabs');
+    GEAR_TABS.forEach(function (t, idx) {
+      var b = el('button', 'gtab', t.label);
+      b.type = 'button';
+      b.setAttribute('role', 'tab');
+      b.setAttribute('data-id', t.id);
+      b.addEventListener('click', function () { selectGear(t.id, false); });
+      box.appendChild(b);
+    });
+    selectGear('rod', false);
+
+    /* اختيارات الأسبوع: من config.js أو الافتراضي */
+    var feat = (C.featured && C.featured.length) ? C.featured : FEATURED_DEFAULT;
+    var fbox = $('#featured');
+    if (fbox) {
+      fbox.innerHTML = '';
+      feat.forEach(function (f) {
+        var a = el('a', 'feat',
+          '<div class="ic">' + (f.icon || '⭐') + '</div><div><b>' + (f.title || '') + '</b><span>' + (f.note || '') + '</span></div>');
+        a.href = amazonUrl({ url: f.url, asin: f.asin, q: f.q, title: f.title });
+        a.target = '_blank';
+        a.rel = 'sponsored nofollow noopener';
+        fbox.appendChild(a);
+      });
+      $('#featuredWrap').hidden = !feat.length;
+    }
+
     if (tag) {
       var d = $('#affDisclosure');
       d.hidden = false;
-      d.textContent = 'إفصاح: بصفتنا مشاركين في برنامج Amazon Associates، قد نحصل على عمولة من المشتريات المؤهلة من خلال هذه الروابط دون أي تكلفة إضافية عليك.';
+      d.textContent = 'شفافية: الروابط دي أفلييت. لو اشتريت منها بناخد عمولة صغيرة من أمازون من غير ما تدفع جنيه زيادة، وبتساعد الصفحة تفضل شغالة ومتحدّثة. بصفتنا مشاركين في برنامج Amazon Associates، قد نحصل على عمولة من المشتريات المؤهلة.';
     }
   }
 
@@ -681,7 +801,7 @@
     $('#tipCard').innerHTML = '<b>💡 نصيحة النهاردة</b><p class="big">' + TIPS[doy % TIPS.length] + '</p>';
   }
 
-  function renderCTA(target) {
+  function renderCTA(target, withGear) {
     var box = $(target);
     if (!box) return;
     box.innerHTML = '';
@@ -692,6 +812,18 @@
       box.appendChild(a);
     }
     if (C.groupUrl) add('fb', '👥 انضم للجروب', C.groupUrl);
+    if (withGear) {
+      ['rod|🎣 عدّة الصياد', 'bag|🧰 تجهيزات الرحلة'].forEach(function (x) {
+        var parts = x.split('|');
+        var g = el('a', 'btn amber', parts[1]);
+        g.href = '#gear';
+        g.addEventListener('click', function (ev) {
+          ev.preventDefault();
+          selectGear(parts[0], true);
+        });
+        box.appendChild(g);
+      });
+    }
     if (C.pageUrl) add('primary', '📘 صفحتنا على فيسبوك', C.pageUrl);
     var wa = String(C.whatsappNumber || '').replace(/[^0-9]/g, '');
     if (wa) add('green', '💬 واتساب', 'https://wa.me/' + wa + (C.whatsappMessage ? '?text=' + encodeURIComponent(C.whatsappMessage) : ''));
@@ -713,6 +845,66 @@
     });
   }
 
+
+  /* ------------------------------------------------------------------ زرار المعدات العائم */
+  function setupFab() {
+    var fab = $('#gearFab');
+    var gear = $('#gear');
+    if (!fab || !gear) return;
+    fab.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      selectGear('rod', true);
+    });
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var y = window.pageYOffset || document.documentElement.scrollTop;
+      var r = gear.getBoundingClientRect();
+      var visible = r.top < window.innerHeight * 0.8 && r.bottom > 0;
+      fab.hidden = !(y > 450 && !visible);
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    update();
+  }
+
+  /* ------------------------------------------------------------------ تثبيت الصفحة كتطبيق */
+  function setupInstall() {
+    var btn = $('#installBtn');
+    var hint = $('#installHint');
+    if (!btn) return;
+    var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone;
+    if (standalone) return;
+    var deferred = null;
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      deferred = e;
+      btn.hidden = false;
+    });
+    btn.addEventListener('click', function () {
+      if (deferred) {
+        deferred.prompt();
+        deferred.userChoice.then(function () { deferred = null; btn.hidden = true; });
+      } else if (hint) {
+        hint.hidden = !hint.hidden;
+      }
+    });
+    var ua = navigator.userAgent || '';
+    if (/iPhone|iPad|iPod/i.test(ua)) {
+      btn.hidden = false;
+    }
+    window.addEventListener('appinstalled', function () { btn.hidden = true; });
+  }
+
+  function registerSW() {
+    if ('serviceWorker' in navigator && location.protocol === 'https:') {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('sw.js').catch(function () { });
+      });
+    }
+  }
+
   /* ------------------------------------------------------------------ تشغيل */
   function init() {
     $('#siteName').textContent = C.siteName;
@@ -724,12 +916,16 @@
       a.textContent = C.announcement;
       a.hidden = false;
     }
-    renderCTA('#cta');
-    renderCTA('#cta2');
     renderStatic();
+    renderCTA('#cta', true);
+    renderCTA('#cta2');
     renderMoonSeason();
     renderChips();
     setupShare();
+    setupFab();
+    setupInstall();
+    registerSW();
+    if (/^#gear-/.test(location.hash)) selectGear(location.hash.slice(6), true);
 
     var startId = store('fw_spot') || C.defaultSpot;
     var spot = SPOTS[0];
