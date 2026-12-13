@@ -760,10 +760,10 @@
     });
     selectGear('rod', false);
 
-    /* اختيارات الأسبوع: من config.js أو الافتراضي */
-    var feat = (C.featured && C.featured.length) ? C.featured : FEATURED_DEFAULT;
+    /* اختيارات الأسبوع: من config.js لو موجودة، وإلا بتتبدّل لوحدها كل أسبوع من picks.json، وإلا الافتراضي */
     var fbox = $('#featured');
-    if (fbox) {
+    function drawFeatured(feat) {
+      if (!fbox || !feat || !feat.length) return;
       fbox.innerHTML = '';
       feat.forEach(function (f) {
         var a = el('a', 'feat',
@@ -773,7 +773,31 @@
         a.rel = 'sponsored nofollow noopener';
         fbox.appendChild(a);
       });
-      $('#featuredWrap').hidden = !feat.length;
+      $('#featuredWrap').hidden = false;
+    }
+    function weekIndex() {
+      var p = cairoParts();
+      var days = Math.floor(Date.UTC(parseInt(p.year, 10), parseInt(p.month, 10) - 1, parseInt(p.day, 10)) / 86400000);
+      return Math.floor((days + 3) / 7);
+    }
+    function pickWeekly(data) {
+      var per = Math.max(1, Math.min(4, parseInt(data.perWeek, 10) || 2));
+      var pool = (data.items || []).filter(function (x) { return x && x.title && !x.paused && (x.asin || x.url || x.q); });
+      if (pool.length < per) return null;
+      var start = (weekIndex() * per) % pool.length, out = [];
+      for (var k = 0; k < per; k++) out.push(pool[(start + k) % pool.length]);
+      return out;
+    }
+    if (C.featured && C.featured.length) {
+      drawFeatured(C.featured);
+    } else {
+      drawFeatured(FEATURED_DEFAULT);
+      try {
+        fetch('picks.json?w=' + weekIndex(), { cache: 'no-cache' })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (data) { var w = data && pickWeekly(data); if (w) drawFeatured(w); })
+          .catch(function () { });
+      } catch (e) { }
     }
 
     if (tag) {

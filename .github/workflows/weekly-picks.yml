@@ -1,0 +1,39 @@
+name: Weekly picks check
+
+on:
+  schedule:
+    - cron: '0 6 * * 5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check products and prepare message
+        run: python3 .github/scripts/check_picks.py
+
+      - name: Commit changes (only if a product was paused)
+        run: |
+          if ! git diff --quiet picks.json; then
+            git config user.name "picks-bot"
+            git config user.email "picks-bot@users.noreply.github.com"
+            git add picks.json
+            git commit -m "Pause product that returned 404"
+            git push
+          fi
+
+      - name: Send ntfy push
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          if [ -n "$NTFY_TOPIC" ]; then
+            curl -fsS -H "Title: Fishing picks" -H "Tags: fishing_pole_and_fish" \
+              --data-binary @/tmp/ntfy_msg.txt "https://ntfy.sh/$NTFY_TOPIC" || true
+          else
+            echo "NTFY_TOPIC secret not set; skipping push"
+          fi
