@@ -1,6 +1,6 @@
 /* خدمة بسيطة: الشبكة أولاً وبعدين النسخة المحفوظة لو مفيش نت. مش بتلمس بيانات الطقس. */
-var CACHE = 'fw-shell-v2';
-var SHELL = ['./', 'index.html', 'style.css?v=2', 'app.js?v=2', 'config.js', 'logo.svg', 'favicon.svg'];
+var CACHE = 'fw-shell-v3';
+var SHELL = ['./', 'index.html', 'style.css?v=3', 'app.js?v=2', 'learn.js?v=1', 'config.js', 'logo.svg', 'favicon.svg'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); }));
 });

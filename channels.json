@@ -1,0 +1,17 @@
+{
+  "_note": "قايمة القنوات الأجنبية اللي بيتسحب منها الفيديوهات تلقائيًا. السكربت بيدوّر على القناة بالاسم ويتأكد إن اسمها مطابق قبل ما يقبلها، ولو ملقاش قناة بيتخطاها ويبلّغك في الإشعار.",
+  "channels": [
+    { "name": "Hey Skipper", "cat": "fight" },
+    { "name": "ThresherFishing", "cat": "fight" },
+    { "name": "Beach Bomber Fishing", "cat": "fight" },
+    { "name": "MorningTide Fishing", "cat": "fight" },
+    { "name": "Surfcasters Journal", "cat": "fight" },
+    { "name": "Shore Fishing Games", "cat": "fight" },
+    { "name": "Jeff Bonham", "cat": "fight" },
+    { "name": "PK Yi", "cat": "learn" },
+    { "name": "ASFN Fishing", "cat": "learn" },
+    { "name": "More Than Fishing", "cat": "learn" },
+    { "name": "Salt Strong", "cat": "learn" },
+    { "name": "Animated Knots by Grog", "cat": "learn" }
+  ]
+}

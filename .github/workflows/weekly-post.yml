@@ -1,0 +1,41 @@
+name: Weekly post
+
+on:
+  schedule:
+    - cron: '0 15 * * 4'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build this week's ready-to-paste posts
+        run: python3 .github/scripts/make_post.py
+
+      - name: Commit post page
+        run: |
+          git config user.name "post-bot"
+          git config user.email "post-bot@users.noreply.github.com"
+          git add post.html
+          if ! git diff --cached --quiet; then
+            git commit -m "Weekly posts"
+            git pull --rebase origin "${GITHUB_REF_NAME}" || true
+            git push
+          fi
+
+      - name: Send ntfy push (tap opens the copy page)
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          if [ -n "$NTFY_TOPIC" ]; then
+            curl -fsS -H "Title: Weekly fishing posts" -H "Tags: fishing_pole_and_fish" \
+              -H "Click: https://menamoner.github.io/fishing/post.html" \
+              --data-binary @/tmp/post_msg.txt "https://ntfy.sh/$NTFY_TOPIC" || true
+          else
+            echo "NTFY_TOPIC secret not set; skipping push"
+          fi

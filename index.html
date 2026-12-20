@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Reem+Kufi:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
@@ -50,6 +50,9 @@
     <a href="#fish">الأسماك</a>
     <a href="#spots">الأماكن</a>
     <a href="#tech">الأساليب</a>
+    <a href="#knots">الربطات</a>
+    <a href="#videos">فيديوهات</a>
+    <a href="#gearguide">أنواع العدّة</a>
     <a href="#gear">عدّة الصياد</a>
     <a href="#safety">الأمان</a>
   </div>
@@ -104,6 +107,29 @@
   <section id="tech" class="section">
     <h2>أساليب وأسرار الصيد</h2>
     <div id="techList" class="cards"></div>
+  </section>
+
+  <!-- ===== الربطات ===== -->
+  <section id="knots" class="section">
+    <h2>ربطات الصيد خطوة بخطوة</h2>
+    <p class="lead">الربطة الكويسة هي اللي بتفرق بين سمكة اتصادت وسمكة هربت. تعلّم الربطات دي، وبلّل الخيط دايمًا قبل ما تشده، واختبر العقدة بإيدك قبل الرمي.</p>
+    <div id="knotWeek"></div>
+    <h3>كل الربطات</h3>
+    <div id="knotList" class="knots"></div>
+  </section>
+
+  <!-- ===== فيديوهات ===== -->
+  <section id="videos" class="section">
+    <h2>فيديوهات من حول العالم</h2>
+    <p class="lead">صراعات حقيقية مع أسماك كبيرة، ولقطات تعليمية من صيادين في دول تانية. بتتجدّد كل أسبوع لوحدها. الفيديوهات بلغات تانية، بس الصورة بتشرح.</p>
+    <div id="videoGrid" class="videos"></div>
+  </section>
+
+  <!-- ===== أنواع العدة ===== -->
+  <section id="gearguide" class="section">
+    <h2>أنواع العدّة: إزاي تختار</h2>
+    <p class="lead">دليل سريع للصنانير والبكرات والخيوط والشصوص والطُعم، عشان تعرف الفرق قبل ما تشتري.</p>
+    <div id="gearTypes" class="cards"></div>
   </section>
 
   <!-- ===== المعدات ===== -->
@@ -163,6 +189,7 @@
 
 <script src="config.js"></script>
 <script src="app.js?v=2"></script>
+<script src="learn.js?v=1"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "accdc5cecb034ee29f6ab793851f0ed9"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

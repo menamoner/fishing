@@ -279,3 +279,40 @@ details p{margin:.2rem 0 .7rem;color:var(--foam)}
   min-height:44px;display:inline-flex;align-items:center;
 }
 .fab[hidden]{display:none}
+
+/* ----- ربطات / فيديوهات / أنواع العدة ----- */
+.knot-week{border-color:rgba(232,200,115,.5)}
+.knot-week .level{display:inline-block;font-size:.85rem;color:var(--muted);margin-bottom:.3rem}
+.knots{display:grid;gap:.5rem}
+.knot{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.1rem .9rem;
+}
+.knot summary{cursor:pointer;font-weight:700;padding:.65rem 0;min-height:44px;list-style-position:inside}
+.knot-body{padding:0 0 .8rem}
+.knot-use{margin:.2rem 0 .4rem;font-size:.95rem}
+.knot-use b,.knot-tip b{color:var(--sand)}
+.knot-steps{margin:.3rem 0;padding-inline-start:1.3rem}
+.knot-steps li{margin:.35rem 0}
+.knot-tip{margin:.5rem 0 0;font-size:.92rem;color:var(--muted)}
+.gt-list{list-style:none;padding:0!important;margin:.2rem 0!important}
+.gt-list li{margin:.5rem 0;font-size:.95rem;line-height:1.7}
+.gt-list b{color:var(--sand)}
+.videos{display:grid;gap:.9rem}
+.video{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;
+}
+.vthumb{
+  position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;
+  background:#000;cursor:pointer;
+}
+.vthumb img{width:100%;height:100%;object-fit:cover;display:block}
+.vthumb .play{
+  position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;
+  background:rgba(239,111,75,.92);color:#fff;font-size:1.6rem;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 16px rgba(0,0,0,.45);
+}
+.video iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+.vtitle{margin:.6rem .9rem .1rem;font-weight:700;font-size:.95rem;line-height:1.5;text-align:left}
+.vmeta{margin:0 .9rem .7rem}
+@media (min-width:640px){.videos{grid-template-columns:1fr 1fr}}
