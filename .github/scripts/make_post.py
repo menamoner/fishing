@@ -58,6 +58,14 @@ def main():
             f"وفيه فيديوهات جديدة كل أسبوع في صفحة الصيد 👇\n{SITE}#videos\n\n"
             f"إيه رأيك: كنت هتعمل إيه لو مكانه؟"))
 
+    tips = learn.get("tips", [])
+    if tips:
+        t = tips[w % len(tips)]
+        posts.append(("نصيحة الأسبوع",
+            f"⚠️ نصيحة صياد لكل الإخوة الصيادين\n\n{t}\n\n"
+            f"ولو عايز تعرف حالة البحر والموج وأفضل وقت للصيد في إسكندرية دلوقتي، الصفحة بتتحدّث لوحدها 👇\n{SITE}\n\n"
+            f"شاركنا نصيحة من خبرتك في الكومنتات."))
+
     if not posts:
         open("/tmp/post_msg.txt", "w", encoding="utf-8").write("مفيش محتوى كفاية لتجهيز بوست الأسبوع.")
         print("no posts"); return
@@ -83,6 +91,7 @@ button{{margin-top:8px;min-height:44px;padding:0 18px;border:0;border-radius:99p
 p{{color:#9CC4C7;font-size:.9rem}}
 </style></head><body>
 <h1>بوستات الأسبوع (جاهزة للنسخ)</h1>
+<p><a href="groups.html" style="color:#E8C873">📋 صفحة النشر في الجروبات (قايمة المتابعة)</a></p>
 <p>اضغط نسخ وبعدين الصق في الجروب أو الصفحة. بدّل الصيغة من جروب لجروب عشان ما يتحسبش تكرار. لو الجروب بيمنع الروابط، امسح سطر اللينك.</p>
 {''.join(cards)}
 <script>
@@ -92,6 +101,7 @@ if(navigator.clipboard&&navigator.clipboard.writeText){{navigator.clipboard.writ
 else{{document.execCommand('copy');done()}}}}
 </script></body></html>"""
     open("post.html", "w", encoding="utf-8").write(page)
+    json.dump([{"label": l, "text": t} for l, t in posts], open("posts.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 
     msg = "بوستات الأسبوع جاهزة (" + " + ".join(l for l, _ in posts) + "). افتح الإشعار، اضغط نسخ، والصق في الجروب."
     open("/tmp/post_msg.txt", "w", encoding="utf-8").write(msg)

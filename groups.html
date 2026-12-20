@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>النشر في الجروبات</title>
+<style>
+:root{--navy:#06222F;--card:#0D3E50;--sand:#E8C873;--foam:#EAF7F5;--muted:#9CC4C7;--line:rgba(234,247,245,.16);--ok:#2BB673}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--foam);font-family:Cairo,Tahoma,system-ui,sans-serif;line-height:1.7;padding:16px;max-width:720px;margin-inline:auto}
+h1{font-size:1.3rem;color:var(--sand);margin:.2rem 0 .4rem}
+h2{font-size:1.05rem;color:var(--sand);margin:.1rem 0 .4rem}
+p{margin:.35rem 0}.muted{color:var(--muted);font-size:.9rem}
+.c{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin:12px 0}
+textarea{width:100%;background:var(--navy);color:var(--foam);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;font-size:.95rem}
+button,.btn{min-height:44px;padding:0 16px;border:0;border-radius:99px;background:var(--sand);color:#20303A;font:inherit;font-weight:700;cursor:pointer}
+button.ghost{background:transparent;color:var(--foam);border:1px solid var(--line)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:.5rem 0}
+select{min-height:44px;background:var(--navy);color:var(--foam);border:1px solid var(--line);border-radius:10px;padding:0 10px;font:inherit}
+label.g{display:flex;gap:10px;align-items:center;padding:10px 6px;border-top:1px solid var(--line);min-height:48px}
+label.g input{width:22px;height:22px;flex:0 0 auto}
+label.g.done span{text-decoration:line-through;color:var(--muted)}
+.prog{color:var(--ok);font-weight:700}
+.post{background:var(--navy);border:1px solid var(--line);border-radius:10px;padding:10px;white-space:pre-wrap;font-size:.92rem;max-height:220px;overflow:auto}
+a{color:var(--sand)}
+</style>
+</head>
+<body>
+<h1>النشر في الجروبات: قايمة المتابعة</h1>
+<p class="muted">اكتب أسماء جروباتك مرة واحدة. الصفحة بتقسمها دفعات صغيرة، وكل دفعة ليها بوست مختلف. علّم على الجروب بعد ما تنشر فيه، وكل أسبوع القايمة بتتصفّر لوحدها. الأسماء بتتحفظ في متصفح موبايلك بس.</p>
+
+<div class="c" id="setup">
+  <h2>جروباتك</h2>
+  <textarea id="names" rows="8" placeholder="اسم الجروب في كل سطر"></textarea>
+  <div class="row">
+    <label for="size" class="muted">عدد الجروبات في الدفعة:</label>
+    <select id="size"><option>5</option><option>6</option><option>7</option><option selected>8</option><option>9</option></select>
+    <button id="save" type="button">حفظ وتقسيم</button>
+  </div>
+</div>
+
+<div id="out"></div>
+
+<div class="row">
+  <button id="reset" class="ghost" type="button">تصفير علامات الأسبوع ده</button>
+  <a class="btn ghost" style="display:inline-flex;align-items:center;text-decoration:none;color:var(--foam);border:1px solid var(--line);background:transparent" href="post.html">صفحة البوستات</a>
+</div>
+<p class="muted">نصيحة: نشر دفعة واحدة في اليوم (4 أيام للـ 30 جروب) بيحميك من اعتبار فيسبوك للنشر سبام.</p>
+
+<script>
+(function(){
+  function $(s){return document.querySelector(s)}
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+  function weekIndex(){
+    var o={};
+    try{new Intl.DateTimeFormat('en-US',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).forEach(function(p){o[p.type]=p.value})}
+    catch(e){var d=new Date();o={year:d.getFullYear(),month:d.getMonth()+1,day:d.getDate()}}
+    var days=Math.floor(Date.UTC(+o.year,+o.month-1,+o.day)/86400000);
+    return Math.floor((days+3)/7);
+  }
+  function get(k,def){try{var v=localStorage.getItem(k);return v===null?def:JSON.parse(v)}catch(e){return def}}
+  function set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+
+  var W=weekIndex(), DONE='fg_done_'+W, posts=[];
+
+  function chunk(arr,n){var out=[];for(var i=0;i<arr.length;i+=n)out.push(arr.slice(i,i+n));return out}
+
+  function copy(text){
+    var t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);
+    t.select();t.setSelectionRange(0,99999);
+    var ok=function(){alert('اتنسخ ✅')};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(ok,function(){document.execCommand('copy');ok()})}
+    else{document.execCommand('copy');ok()}
+    document.body.removeChild(t);
+  }
+
+  function render(){
+    var names=get('fg_groups',[]), size=get('fg_size',8), done=get(DONE,{});
+    $('#names').value=names.join('\n');
+    $('#size').value=String(size);
+    var out=$('#out');out.innerHTML='';
+    if(!names.length){out.appendChild(el('p','muted','أضف أسماء الجروبات فوق واضغط "حفظ وتقسيم".'));return}
+    if(!posts.length){out.appendChild(el('p','muted','البوستات لسه مش جاهزة. شغّل "Weekly post" من GitHub Actions أو استنى الخميس.'))}
+    chunk(names,size).forEach(function(batch,bi){
+      var c=el('div','c');
+      var n=batch.filter(function(g){return done[g]}).length;
+      var h=el('h2',null,'الدفعة '+(bi+1)+' (اليوم '+(bi+1)+') ');
+      var p=el('span','prog',n+' من '+batch.length);h.appendChild(p);c.appendChild(h);
+      if(posts.length){
+        var post=posts[(bi+W)%posts.length];
+        c.appendChild(el('p','muted','البوست: '+post.label));
+        c.appendChild(el('div','post',post.text));
+        var row=el('div','row');var b=el('button',null,'📋 نسخ البوست');b.type='button';b.addEventListener('click',function(){copy(post.text)});row.appendChild(b);c.appendChild(row);
+      }
+      batch.forEach(function(g){
+        var l=el('label','g'+(done[g]?' done':''));
+        var cb=document.createElement('input');cb.type='checkbox';cb.checked=!!done[g];
+        cb.addEventListener('change',function(){var d=get(DONE,{});if(cb.checked)d[g]=true;else delete d[g];set(DONE,d);render()});
+        l.appendChild(cb);l.appendChild(el('span',null,g));c.appendChild(l);
+      });
+      out.appendChild(c);
+    });
+  }
+
+  $('#save').addEventListener('click',function(){
+    var seen={},names=[];
+    $('#names').value.split('\n').forEach(function(x){x=x.trim();if(x&&!seen[x]&&names.length<100){seen[x]=1;names.push(x)}});
+    set('fg_groups',names);set('fg_size',parseInt($('#size').value,10)||8);render();
+  });
+  $('#reset').addEventListener('click',function(){if(confirm('تصفّر العلامات؟')){set(DONE,{});render()}});
+
+  fetch('posts.json?w='+W,{cache:'no-cache'}).then(function(r){return r.ok?r.json():[]}).then(function(d){posts=Array.isArray(d)?d:[];render()}).catch(function(){render()});
+})();
+</script>
+</body>
+</html>
